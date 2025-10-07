@@ -53,6 +53,12 @@ func resourceNetboxTag() *schema.Resource {
 }
 
 func resourceNetboxTagCreate(d *schema.ResourceData, m interface{}) error {
+	err := dataSourceNetboxTagRead(d, m)
+
+	if d.Id() != "" {
+		return err
+	}
+
 	api := m.(*client.NetBoxAPI)
 
 	name := d.Get("name").(string)
